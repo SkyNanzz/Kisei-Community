@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players - Kisei Minecraft Community</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Open+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+    
+    <!-- CRITICAL: ADD SKIN VIEWER DEPENDENCIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skinview3d@2.6.0/dist/skinview3d.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cube"></i> KISEI
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#server">Server Info</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+            <li><a href="index.html#rules">Rules</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="players.html" class="active">Players</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Players Section -->
+    <section class="players-section">
+        <h1 class="section-title">Community Players</h1>
+        
+        <button id="add-player-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Player
+        </button>
+        
+        <div id="add-player-form-container" style="display:none; max-width: 600px; margin: 2rem auto; background: rgba(50,50,50,0.85); padding: 25px; border-radius: 10px; border: 2px solid var(--grass-green);">
+            <h2 style="text-align: center; color: var(--light); margin-bottom: 20px; font-size: 2rem;">Upload Your Skin</h2>
+            <form id="add-player-form">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="text" id="player-name" placeholder="Enter your Minecraft username" required 
+                           style="width: 100%; padding: 12px; background: rgba(30,30,30,0.9); border: 1px solid #444; border-radius: 5px; color: var(--light); font-family: 'Open Sans', sans-serif;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="file" id="skin-file" accept="image/png,image/jpeg" required 
+                           style="width: 100%; padding: 8px; background: rgba(30,30,30,0.9); border: 1px solid #444; border-radius: 5px; color: var(--light);">
+                    <small style="color: #aaa; display: block; margin-top: 5px; font-size: 0.85rem;">Supported: PNG (64x64 or 64x32)</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+                    <i class="fas fa-upload"></i> Add Player
+                </button>
+            </form>
+        </div>
+        
+        <div id="players-grid" class="players-grid">
+            <!-- Players will be dynamically inserted here -->
+            <div class="empty-state">
+                <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.7; color: var(--grass-green);"></i>
+                <p style="font-size: 1.2rem; color: #aaa; margin-bottom: 20px;">No players added yet. Be the first to upload your skin!</p>
+                <button id="add-player-btn-empty" class="btn btn-primary" style="padding: 10px 25px;">
+                    <i class="fas fa-plus"></i> Add Your Skin
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-cube"></i> KISEI
+            </div>
+            <p>The ultimate Minecraft community since 2020. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#server">Server Info</a>
+                <a href="index.html#rules">Rules</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="players.html">Players</a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Kisei Minecraft Community. Not affiliated with Mojang Studios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="players.js"></script>
+</body>
+</html>
